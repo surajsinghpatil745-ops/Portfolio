@@ -361,6 +361,28 @@
   .edu-score { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--gold); }
   .edu-year { font-size: .72rem; color: var(--muted); margin-top: .2rem; }
 
+  /* ── PUBLICATIONS ── */
+  .pub-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem; position: relative; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .pub-card:hover { border-color: rgba(255,140,0,.4); transform: translateY(-3px); }
+  .pub-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #ff8c00, #ffbe3d);
+  }
+  .pub-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+  .pub-title { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.5; max-width: 640px; }
+  .pub-year {
+    font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    background: var(--bg2); padding: .18rem .6rem; border-radius: 4px; white-space: nowrap;
+  }
+  .pub-meta {
+    font-family: var(--mono); font-size: .74rem; color: var(--accent);
+    margin: .9rem 0 1.2rem; line-height: 1.7;
+  }
+
   /* ── CERTS ── */
   .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
   .cert-card {
@@ -426,6 +448,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -447,10 +470,10 @@
         Surajsingh<br><span class="name-accent">Patil.</span>
       </h1>
       <div class="hero-role animate-fadeup delay-2">
-        🐍 Python · AI/ML · Computer Vision · Full-Stack
+        🤖 Generative AI · LLM Applications · Computer Vision
       </div>
       <p class="hero-sub animate-fadeup delay-3">
-        Building real-world AI systems with Python and OpenCV, and full-stack web platforms that solve meaningful problems. B.Tech CS @ Sandip University, Nashik.
+        AI engineer building LLM and computer vision systems from data pipeline to deployment — including LegalAID, a multilingual AI legal assistant live on Vercel, and a real-time crowd detection system in OpenCV. Seeking an AI Engineer role.
       </p>
       <div class="hero-ctas animate-fadeup delay-4">
         <a href="#projects" class="btn btn-primary">View Projects ↓</a>
@@ -466,7 +489,11 @@
           <span class="stat-lbl">Live Projects</span>
         </div>
         <div class="stat-item">
-          <span class="stat-val"><em>3</em></span>
+          <span class="stat-val"><em>1</em></span>
+          <span class="stat-lbl">Published Paper</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val"><em>4</em></span>
           <span class="stat-lbl">Certifications</span>
         </div>
         <div class="stat-item">
@@ -490,7 +517,8 @@
   <div class="about-grid">
     <div class="about-text reveal">
       <p>I'm a final-year B.Tech Computer Science student at Sandip University, Nashik, with a passion for building AI-powered tools that solve real problems — not just demos.</p>
-      <p>My work spans Python-based computer vision systems (real-time face detection, OpenCV pipelines) and full-stack web platforms like LegalAID, democratising legal knowledge for everyday Indians.</p>
+      <p>My work spans LLM applications and computer vision — LegalAID, a multilingual AI legal assistant built on the Gemini API and deployed live on Vercel, and a real-time crowd detection system in OpenCV comparing DNN and HOG + SVM pipelines.</p>
+      <p>I proposed a retrieval-augmented architecture for LegalAID — document chunking, embeddings and vector search to ground LLM answers in Indian legal text — described in my paper published in IRJMETS.</p>
       <p>Outside code, I served as President of the Youth Empowerment Club, where I organised startup bootcamps, entrepreneurship events, and industry networking sessions for students across campus.</p>
     </div>
     <div class="about-tags reveal">
@@ -507,7 +535,7 @@
       <div class="tag-row">
         <span class="tag-icon">💡</span>
         <span class="tag-label">Focus</span>
-        <span class="tag-val">Python · AI/CV</span>
+        <span class="tag-val">GenAI · LLMs · CV</span>
       </div>
       <div class="tag-row">
         <span class="tag-icon">🔗</span>
@@ -540,12 +568,16 @@
       <div class="skill-pills"><span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">Java</span><span class="pill">SQL</span></div>
     </div>
     <div class="skill-card reveal">
+      <div class="skill-card-head"><div class="skill-icon">✨</div><div class="skill-card-title">LLMs &amp; GenAI</div></div>
+      <div class="skill-pills"><span class="pill">Gemini API</span><span class="pill">Prompt Design</span><span class="pill">RAG Architecture</span><span class="pill">Embeddings</span><span class="pill">Vector Search</span><span class="pill">Grounding</span></div>
+    </div>
+    <div class="skill-card reveal">
       <div class="skill-card-head"><div class="skill-icon">🤖</div><div class="skill-card-title">AI / ML</div></div>
       <div class="skill-pills"><span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">Model Evaluation</span><span class="pill">scikit-learn</span><span class="pill">TensorFlow</span></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-card-head"><div class="skill-icon">👁️</div><div class="skill-card-title">Computer Vision</div></div>
-      <div class="skill-pills"><span class="pill">OpenCV</span><span class="pill">Haar Cascade</span><span class="pill">DNN Models</span><span class="pill">Object Detection</span><span class="pill">Image Preprocessing</span></div>
+      <div class="skill-pills"><span class="pill">OpenCV</span><span class="pill">DNN Detection</span><span class="pill">HOG + SVM</span><span class="pill">Haar Cascade</span><span class="pill">Real-Time Video</span></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-card-head"><div class="skill-icon">📦</div><div class="skill-card-title">Python Libraries</div></div>
@@ -557,7 +589,7 @@
     </div>
     <div class="skill-card reveal">
       <div class="skill-card-head"><div class="skill-icon">🛠️</div><div class="skill-card-title">Tools & Platforms</div></div>
-      <div class="skill-pills"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">Jupyter Notebook</span><span class="pill">Vercel</span><span class="pill">SQL</span></div>
+      <div class="skill-pills"><span class="pill">REST APIs</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">Jupyter Notebook</span><span class="pill">Vercel</span></div>
     </div>
   </div>
 </section>
@@ -574,15 +606,16 @@
         <div class="project-title">LegalAID</div>
         <div class="project-year">2026</div>
       </div>
-      <p class="project-desc">A consumer-facing web platform democratising legal knowledge for everyday Indians — providing plain-language guidance on common legal and civic situations without needing a lawyer.</p>
+      <p class="project-desc">A multilingual AI legal assistant deployed live on Vercel — citizens can ask civic and police questions in their own language and receive plain-language answers, with a lawyer referral feature for cases needing professional help.</p>
       <ul class="project-bullets">
-        <li>Built core MVP flows covering common police/civic scenarios with step-by-step procedural guidance and a lawyer referral pathway.</li>
-        <li>Implemented RAG pipeline with ChromaDB for intelligent legal document retrieval across Indian laws including the Bharatiya Nyaya Sanhita 2023.</li>
-        <li>Deployed live on Vercel — end-to-end full-stack product from concept to production.</li>
+        <li>Proposed a retrieval-augmented architecture (document chunking, embeddings, vector search) to ground LLM answers in Indian legal text and reduce hallucination — described in the published IRJMETS paper and planned for a later phase.</li>
+        <li>Built multilingual query support on the Gemini API so citizens can ask civic and police questions in their own language and receive plain-language answers.</li>
+        <li>Deployed end to end on Vercel — React frontend, Node.js/Express API, MongoDB and Gemini API — from concept to production.</li>
+        <li>Led a 4-member capstone team; the work produced a peer-reviewed research paper on AI-powered legal assistance.</li>
       </ul>
       <div class="project-footer">
         <div class="tech-stack">
-          <span class="tech-badge">React</span><span class="tech-badge">Node.js</span><span class="tech-badge">MongoDB</span><span class="tech-badge">Express</span><span class="tech-badge">RAG</span><span class="tech-badge">ChromaDB</span>
+          <span class="tech-badge">Python</span><span class="tech-badge">Gemini API</span><span class="tech-badge">React</span><span class="tech-badge">Node.js</span><span class="tech-badge">Express</span><span class="tech-badge">MongoDB</span><span class="tech-badge">RAG (proposed)</span>
         </div>
         <a href="https://legal-aid-31.vercel.app/" target="_blank" class="project-link">Live Demo ↗</a>
       </div>
@@ -610,9 +643,28 @@
 
 <div class="section-divider"></div>
 
+<!-- PUBLICATIONS -->
+<section class="content-section" id="publications">
+  <div class="section-label reveal">04 — Publications</div>
+  <h2 class="reveal">Published <span>Research</span></h2>
+  <div class="pub-card reveal">
+    <div class="pub-head">
+      <div class="pub-title">LegalAID: AI-Powered Legal Assistance Systems and a Proposed Retrieval-Augmented, Multilingual Architecture for Citizen-Centric Legal Guidance in India</div>
+      <div class="pub-year">Oct 2026</div>
+    </div>
+    <div class="pub-meta">International Research Journal of Modernization in Engineering Technology &amp; Science (IRJMETS) · Vol. 08, Issue 10 · e-ISSN 2582-5208 · Paper ID: IRJMETS81000081924</div>
+    <ul class="project-bullets">
+      <li>Proposes a retrieval-augmented architecture — document chunking, embeddings and vector search — to ground LLM answers in Indian legal text and reduce hallucination.</li>
+      <li>Covers a multilingual, citizen-centric design for plain-language legal and civic guidance in India, with a lawyer referral pathway for cases needing professional help.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
 <!-- EXPERIENCE -->
 <section class="content-section" id="experience">
-  <div class="section-label reveal">04 — Experience</div>
+  <div class="section-label reveal">05 — Experience</div>
   <h2 class="reveal">Leadership &amp; <span>Roles</span></h2>
   <div class="timeline">
     <div class="timeline-item reveal">
@@ -635,7 +687,7 @@
 
 <!-- EDUCATION -->
 <section class="content-section" id="education">
-  <div class="section-label reveal">05 — Education</div>
+  <div class="section-label reveal">06 — Education</div>
   <h2 class="reveal">Academic <span>Background</span></h2>
   <div class="edu-grid">
     <div class="edu-card reveal">
@@ -675,7 +727,7 @@
 
 <!-- CERTIFICATIONS -->
 <section class="content-section" id="certifications">
-  <div class="section-label reveal">06 — Certifications</div>
+  <div class="section-label reveal">07 — Certifications</div>
   <h2 class="reveal">Credentials &amp; <span>Courses</span></h2>
   <div class="certs-grid">
     <div class="cert-card reveal">
@@ -688,15 +740,25 @@
       <div class="cert-title">AMCAT Certificate</div>
       <div class="cert-body">Aspiring Minds · Core Aptitude, English, Logical Reasoning &amp; Programming · ID: 418060645104537</div>
     </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">📄</div>
+      <div class="cert-title">Certificate of Publication — IRJMETS</div>
+      <div class="cert-body">Impact Factor 8.187 · Paper ID: IRJMETS81000081924 · Oct 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🧠</div>
+      <div class="cert-title">What Is Generative AI?</div>
+      <div class="cert-body">LinkedIn Learning · May 2026</div>
+    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-inner reveal">
-    <div class="section-label" style="justify-content:center">07 — Contact</div>
+    <div class="section-label" style="justify-content:center">08 — Contact</div>
     <div class="contact-headline">Let's Build Something <span style="color:var(--accent)">Together</span></div>
-    <p class="contact-sub">Open to internships, collaborations, and interesting problems. Reach out anytime.</p>
+    <p class="contact-sub">Seeking an AI Engineer role — open to internships, collaborations, and interesting problems. Reach out anytime.</p>
     <div class="contact-links">
       <a href="mailto:Surajsinghpatil1975@gmail.com" class="contact-link">✉️ Email</a>
       <a href="tel:+919834640835" class="contact-link">📞 +91 98346 40835</a>
